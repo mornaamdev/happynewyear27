@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy New Year 2027 Wishes</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    min-height: 100vh;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+    background: radial-gradient(circle at top, #392064, #09051c 70%);
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#ffda79 1px, transparent 1px);
+    background-size: 70px 70px, 110px 110px;
+    animation: sparkle 5s linear infinite;
+    opacity: .5;
+}
+
+@keyframes sparkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(70px); }
+}
+
+.container {
+    position: relative;
+    width: 92%;
+    max-width: 650px;
+    margin: 35px auto;
+    padding: 30px 20px;
+    border: 1px solid rgba(255,215,100,.5);
+    border-radius: 25px;
+    background: rgba(255,255,255,.08);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 0 35px rgba(255,190,50,.18);
+}
+
+.top-label {
+    color: #ffe29a;
+    letter-spacing: 5px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: clamp(35px, 9vw, 65px);
+    color: #ffda70;
+    text-shadow: 0 0 15px #ff9d00;
+}
+
+.year {
+    font-size: clamp(75px, 19vw, 130px);
+    font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(#fff7bd, #ffad22, #fff1a6);
+    -webkit-background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 15px #ffb52c);
+}
+
+.subtitle {
+    color: #fff1cb;
+    font-size: 19px;
+    margin: 15px 0 25px;
+    line-height: 1.6;
+}
+
+input {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #f8cf71;
+    border-radius: 12px;
+    outline: none;
+    font-size: 16px;
+    margin: 15px 0;
+    text-align: center;
+    background: rgba(255,255,255,.95);
+    color: #25123e;
+}
+
+button {
+    border: none;
+    border-radius: 30px;
+    padding: 14px 22px;
+    margin: 7px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+.create-btn {
+    background: linear-gradient(45deg,#ffb52c,#fff0a6);
+    color: #381b16;
+}
+
+.whatsapp-btn {
+    background: #20c767;
+    color: white;
+}
+
+.copy-btn {
+    background: #ffffff;
+    color: #39205a;
+}
+
+.wish-box {
+    display: none;
+    margin-top: 22px;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px solid #ffdb79;
+    background: rgba(0,0,0,.3);
+    line-height: 1.8;
+}
+
+.wish-box h2 {
+    color: #ffdc7c;
+    margin-bottom: 10px;
+}
+
+.ad-box {
+    position: relative;
+    width: 100%;
+    max-width: 650px;
+    min-height: 100px;
+    margin: 20px auto;
+    padding: 12px;
+    border: 1px dashed rgba(255,255,255,.4);
+    border-radius: 12px;
+    background: rgba(255,255,255,.05);
+}
+
+.ad-label {
+    color: #c8b8e8;
+    font-size: 11px;
+    margin-bottom: 8px;
+    letter-spacing: 2px;
+}
+
+footer {
+    padding: 20px;
+    color: #b9a8d5;
+    font-size: 13px;
+}
+
+#fireworks {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+</style>
+</head>
+
+<body>
+
+<canvas id="fireworks"></canvas>
+<div class="stars"></div>
+
+<!-- TOP ADVERTISEMENT -->
+<div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+
+    <!-- PASTE ADSTERRA BANNER CODE HERE -->
+
+</div>
+
+<div class="container">
+
+    <div class="top-label">✨ LET'S CELEBRATE ✨</div>
+
+    <h1>Happy New Year</h1>
+
+    <div class="year">2027</div>
+
+    <p class="subtitle">
+        May this New Year bring you<br>
+        Happiness, Success, Love & Prosperity! ❤️
+    </p>
+
+    <div>
+        <input
+          type="text"
+          id="userName"
+          placeholder="Enter Your Name Here..."
+          maxlength="40"
+        >
+
+        <button class="create-btn" onclick="createWish()">
+            🎁 Create My Wish
+        </button>
+    </div>
+
+    <div class="wish-box" id="wishBox">
+        <h2 id="wishTitle">Happy New Year 2027!</h2>
+        <p id="wishMessage"></p>
+
+        <button class="whatsapp-btn" onclick="shareWhatsApp()">
+            📲 Share on WhatsApp
+        </button>
+
+        <button class="copy-btn" onclick="copyWish()">
+            📋 Copy Wish
+        </button>
+    </div>
+
+</div>
+
+<!-- MIDDLE ADVERTISEMENT -->
+<div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+
+    <!-- PASTE ADSTERRA NATIVE BANNER CODE HERE -->
+
+</div>
+
+<div class="container">
+    <h2 style="color:#ffdc7c;margin-bottom:15px;">
+        🎆 Spread Happiness 🎆
+    </h2>
+
+    <p style="line-height:1.8;color:#eee1ff;">
+        A new year, a new beginning, a new hope!
+        Send this beautiful greeting to your friends,
+        family and loved ones.
+    </p>
+</div>
+
+<!-- BOTTOM ADVERTISEMENT -->
+<div class="ad-box">
+    <div class="ad-label">ADVERTISEMENT</div>
+
+    <!-- PASTE YOUR ADSTERRA AD CODE HERE -->
+
+</div>
+
+<footer>
+    © 2027 Happy New Year Wishes | Made with ❤️
+</footer>
+
+<script>
+let currentWish = "";
+
+function createWish() {
+    let name = document.getElementById("userName").value.trim();
+
+    if (!name) {
+        alert("Please enter your name first!");
+        return;
+    }
+
+    currentWish =
+    "🎆 HAPPY NEW YEAR 2027 🎆\n\n" +
+    "Dear Friends & Family,\n\n" +
+    "Wishing you and your family a wonderful New Year 2027!\n\n" +
+    "May your life be filled with happiness, good health, success, love and prosperity.\n\n" +
+    "With Best Wishes,\n" + name +
+    "\n\n✨ Happy New Year 2027! ✨";
+
+    document.getElementById("wishTitle").innerText =
+        "🎉 Happy New Year 2027!";
+
+    document.getElementById("wishMessage").innerText =
+        "Dear Friends & Family,\n" +
+        "Wishing you a wonderful year full of happiness, " +
+        "success, love and prosperity.\n\n" +
+        "With Best Wishes,\n" + name;
+
+    document.getElementById("wishBox").style.display = "block";
+
+    document.getElementById("wishBox").scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+}
+
+function shareWhatsApp() {
+    if (!currentWish) {
+        alert("Please create your wish first!");
+        return;
+    }
+
+    let message = encodeURIComponent(
+        currentWish + "\n\nCreate your own New Year wish here:\n" +
+        window.location.href
+    );
+
+    window.open(
+        "https://api.whatsapp.com/send?text=" + message,
+        "_blank"
+    );
+}
+
+function copyWish() {
+    if (!currentWish) return;
+
+    if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(currentWish)
+        .then(() => alert("Wish copied successfully!"))
+        .catch(() => alert("Unable to copy. Please share using WhatsApp."));
+    } else {
+        alert("Please use the WhatsApp share button.");
+    }
+}
+
+// FIREWORKS ANIMATION
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+
+let particles = [];
+
+function resizeCanvas() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+}
+
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+function createFirework() {
+    let x = Math.random() * canvas.width;
+    let y = Math.random() * canvas.height * .65;
+    let colors = ["#ffcc33","#ff66cc","#ffffff","#55eeff"];
+
+    for (let i = 0; i < 45; i++) {
+        let angle = Math.random() * Math.PI * 2;
+        let speed = Math.random() * 3 + 1;
+
+        particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            life: 60,
+            color: colors[Math.floor(Math.random()*colors.length)]
+        });
+    }
+}
+
+function animate() {
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    particles.forEach((p,i) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life--;
+
+        ctx.globalAlpha = Math.max(0,p.life/60);
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        ctx.arc(p.x,p.y,2,0,Math.PI*2);
+        ctx.fill();
+
+        if(p.life <= 0) particles.splice(i,1);
+    });
+
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(animate);
+}
+
+setInterval(createFirework, 1200);
+animate();
+</script>
+
+</body>
+</html>
